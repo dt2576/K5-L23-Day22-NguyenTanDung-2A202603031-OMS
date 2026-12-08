@@ -1,0 +1,39 @@
+KẾT QUẢ KIỂM QC DAY 22 OMS – QUANG
+Ngày kiểm: 08/12/2026
+
+Phiếu kèm theo: qc_form.csv, đúng 8 câu và 5 cột theo mẫu đề.
+Người phụ trách: Quang. Quang/Dũng kiểm lại các ca được nêu trước khi chốt bàn giao.
+
+PHẠM VI
+Kiểm bản nhóm oms.xml và pose.xml được gửi trong lần này, đối chiếu bộ ảnh class-a-student.zip, các export thành viên và review_log.csv.
+Không thay nhãn trong XML gốc; không xác nhận đây là commit/tag nộp cuối.
+Số thứ tự box trong bằng chứng tính từ 1 theo thứ tự box trong từng image của oms.xml, không phải ID trên giao diện CVAT.
+
+KẾT QUẢ
+OMS: 20 ảnh, 41 box: 20 person, 15 child_seat, 6 item.
+Pose: 8 ảnh đúng phạm vi, 10 skeleton person; mỗi skeleton đủ 17 ID.
+Tên/kích thước ảnh khớp manifest. Mỗi skeleton có person cùng ảnh/cùng seat.
+Chạy hàm normalize_xml/check_dir của repo: 0 ERROR, 9 REVIEW.
+9 REVIEW gồm 8 R_PENDING do can_review=true và 1 R_SCOPE ở wa09/S5 có 5 điểm visible.
+Không chạy verify-submission cho toàn bộ fork vì thiếu hồ sơ nộp hoàn chỉnh tại đây.
+Không có gold riêng của Coach nên không tính tỷ lệ lỗi hay chốt Release.
+Phiếu có 6 yes, 2 no. Cần kiểm/sửa các mục no rồi kiểm lại trên XML mới.
+
+VIỆC CẦN LÀM TRƯỚC KHI CHỐT
+1. wa05 person #2/S3 và wa18 person #1/S3: box chưa bao hết chân/bàn chân nhìn thấy về phía dưới trái. Mở ảnh gốc, chỉnh box, kiểm lại cờ occluded và export lại. Mục 7 = no.
+2. wa12 person #1/S3 và wa18 person #1/S3: belt đang not_fastened nhưng vùng vai–hông thiếu bằng chứng rõ do tối. Reviewer xác nhận trực tiếp; nếu không xác định được thì dùng unknown. Đây là yêu cầu xem lại, chưa khẳng định hai nhãn hiện tại sai. Mục 5 = no do chưa đủ căn cứ chốt toàn bộ.
+3. Pose wa05/S3: khi chồng điểm lên ảnh, nhiều mốc vai/hông/gối/cổ chân có dấu hiệu không theo đúng bộ phận của trẻ đang nằm ngả. Cần mở task rà theo bảng ID 1–17; đủ ID và qua checker chưa chứng minh đúng hình học. Không sửa tọa độ bằng cách chọn tự động giữa hai bản.
+4. Pose wa09/S5: giữ cảnh báo R_SCOPE, đính kèm quyết định giữ skeleton của Dũng đã ghi trong review log. Không thêm điểm visible giả để đủ ngưỡng.
+5. Tám ca R_PENDING trong bản nhóm: trẻ đã bật can_review=true đúng guideline; giữ cờ và ghi bằng chứng xác nhận trẻ. Không tắt cờ chỉ để giảm số REVIEW.
+
+ĐỐI CHIẾU BẢN QUANG
+OMS wa17/S3: Quang age=child nhưng can_review=false; bản nhóm true phù hợp guideline. Giữ XML độc lập gốc để bảo toàn lịch sử đối chứng.
+Pose wa08: Quang gắn cả hai skeleton S3; skeleton người bên phải phải đối chiếu với S5.
+Pose wa20: Quang gắn skeleton S3; người/trẻ bên phải thuộc S5. Bản nhóm hiện dùng S5.
+Các chênh lệch tọa độ Pose được ghi trong review_log.csv vẫn cần quyết định theo ảnh; số lệch giữa hai người gán không tự chứng minh ai sai.
+Pose bản nhóm trên wa08/09/13/20 khớp export day22-trai-pose-after.zip; phần wa01/03/04/05 khớp day22-trai-pose-giaothem.zip.
+
+LƯU Ý VỀ PHIẾU
+yes ở câu 1 là xác nhận có box cho đối tượng quan sát được; vấn đề box bị ngắn được ghi no ở câu 7.
+yes ở câu 8 là xác nhận định dạng, phạm vi ảnh và thuộc tính XML, không phải chứng nhận mọi điểm Pose đúng vị trí.
+review_log.csv gốc được giữ nguyên. Dũng chốt trạng thái sau khi đối chiếu/sửa, rồi Quang cập nhật phiếu theo export mới.
